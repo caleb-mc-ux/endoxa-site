@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+permalink: /archive/
+title: Archive
+heading: Archive
+kicker: Posts, 2018–2024
+lede: Earlier posts from endoxa. Calls for papers and deadlines in these posts have mostly passed; current ones are on the <a href="/calendar/">calendar</a>.
+---
+<div class="wrap section page-body">
+  {%- set years = collections.posts | byYear %}
+  {%- for y in years %}
+  <section class="year" aria-labelledby="y{{ y.year }}">
+    <h2 class="month-head" id="y{{ y.year }}">{{ y.year }}</h2>
+    <ul class="post-list">
+      {%- for p in y.items %}
+      <li><a href="{{ p.url }}">{{ p.data.title }}</a> <time datetime="{{ p.date | isoDate }}">{{ p.date | isoDate | longDate }}</time></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- else %}
+  <p class="empty">The archive of earlier posts will appear here once they have been imported from WordPress.</p>
+  {%- endfor %}
+</div>

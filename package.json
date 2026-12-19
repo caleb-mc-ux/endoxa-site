@@ -1,0 +1,30 @@
+{
+  "name": "endoxa-site",
+  "version": "1.0.0",
+  "description": "endoxa.blog: calendar and journal guide for ancient and medieval philosophy",
+  "scripts": {
+    "fetch": "TZ=UTC node scripts/fetch-data.mjs",
+    "prefetch:offline": "node fixtures/make-xlsx.mjs",
+    "fetch:offline": "TZ=UTC node scripts/fetch-data.mjs --offline",
+    "build": "TZ=UTC eleventy",
+    "start": "TZ=UTC eleventy --serve",
+    "import:wordpress": "node scripts/import-wordpress.mjs",
+    "pretest": "node fixtures/make-xlsx.mjs",
+    "test": "TZ=UTC node --test test/*.test.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-plugin-rss": "3.1.0",
+    "@fontsource/fira-sans": "5.3.1",
+    "@fontsource/gfs-didot": "5.3.1",
+    "exceljs": "4.4.0",
+    "node-ical": "0.27.7",
+    "turndown": "7.2.5"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

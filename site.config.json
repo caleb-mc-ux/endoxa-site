@@ -1,0 +1,18 @@
+{
+  "title": "endoxa",
+  "titleGreek": "ἔνδοξα",
+  "url": "https://endoxa.blog",
+  "description": "Resources for teaching and scholarship in ancient philosophy: a worldwide calendar of conferences, talks and calls for papers, and a guide to the journals that publish ancient philosophy.",
+  "calendarId": "80tnth5t6ei6rgqmbvpd2380b4@group.calendar.google.com",
+  "sheetId": "1-3ac9Z3Kh9qTc8cHmCO2Sdf5B7xc2ZTYvTIdSp7_-Ks",
+  "eventsEmail": "ancientphilosophyevents@gmail.com",
+  "author": { "name": "Caleb Cohoe", "url": "http://ccohoe.com/", "email": "calebcohoe@gmail.com" },
+  "links": {
+    "philosophyDept": "https://msudenver.edu/philosophy/",
+    "msuDenver": "http://msudenver.edu/",
+    "philevents": "https://philevents.org/",
+    "apaSurveys": "https://apasurvey.philx.org/journals",
+    "apaSurveyForm": "https://apasurvey.philx.org/surveys/new",
+    "pjip": "https://www.pjip.org/journal-directory.html"
+  }
+}

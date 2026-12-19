@@ -1,0 +1,11 @@
+<li class="ev" data-kind="{{ e.kind }}" data-end="{{ e.endDay }}">
+  <div class="tile" aria-hidden="true"><b>{{ e | tileDay }}</b><span>{{ e.startDay | mon }}</span></div>
+  <div class="ev-body">
+    {%- if not compact %}<p class="ev-kind ev-kind-{{ e.kind }}">{{ e.kindLabel }}</p>{% endif %}
+    <h3 class="ev-title">{% if e.url %}<a href="{{ e.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</h3>
+    <p class="ev-meta"><span class="ev-when">{% if e.kind != "event" %}Deadline {% endif %}{{ e | dateSpan(calendar.year) }}{% if not e.allDay %}, <time data-local datetime="{{ e.start }}">{{ e.start | utcTime }}</time>{% endif %}</span>{% if e.location %}<span class="ev-where">{{ e.location }}</span>{% endif %}</p>
+    {%- if not compact and e.description %}
+    <details class="ev-more"><summary>Details</summary><div class="ev-desc"><p>{{ e.description | linkify | safe }}</p></div></details>
+    {%- endif %}
+  </div>
+</li>

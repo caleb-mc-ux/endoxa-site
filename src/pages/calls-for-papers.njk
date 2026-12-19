@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+permalink: /calls-for-papers/
+title: Calls for papers
+heading: Calls for papers
+kicker: Open calls and deadlines
+lede: Calls for papers, abstracts and panels, and fellowships and grants open to applicants, in deadline order.
+---
+<div class="wrap section page-body">
+  <div class="aside-row">
+    <p class="section-links">Know of a call that isn't here? <a class="strong" href="mailto:{{ site.eventsEmail }}?subject=Event%20listing">Send it in</a> or post it on <a href="{{ site.links.philevents }}">PhilEvents</a>. · <a href="/calendar/">Full calendar</a></p>
+  </div>
+  {%- set months = calendar.callMonths %}
+  {%- set filters = [["all", "All calls", calendar.counts.cfp + calendar.counts.funding], ["cfp", "Papers & abstracts", calendar.counts.cfp], ["funding", "Fellowships & grants", calendar.counts.funding]] %}
+  {% include "partials/event-list.njk" %}
+</div>

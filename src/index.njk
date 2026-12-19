@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+hero: true
+permalink: /
+---
+<section class="wrap section" aria-labelledby="six-weeks">
+  <div class="section-head">
+    <h2 id="six-weeks">The next six weeks</h2>
+    <p class="section-links"><a class="strong" href="{{ site.calendar.subscribe }}">Subscribe in Google Calendar</a> · <a href="{{ site.calendar.ics }}">iCal feed</a> · <a href="mailto:{{ site.eventsEmail }}?subject=Event%20listing">Submit an event</a></p>
+  </div>
+  <div class="cols">
+    {%- for col in [["cfp", "Calls for papers", "/calls-for-papers/"], ["event", "Talks & conferences", "/calendar/"], ["funding", "Fellowships & grants", "/calls-for-papers/#funding"]] %}
+    <div class="col">
+      <h3 class="col-head"><a href="{{ col[2] }}">{{ col[1] }}</a></h3>
+      <ul class="evs compact">
+        {%- for e in calendar.sixWeeks[col[0]] %}{% set compact = true %}{% include "partials/event.njk" %}{% else %}
+        <li class="empty">Nothing in the next six weeks.</li>{% endfor %}
+      </ul>
+      <p class="col-more"><a href="{{ col[2] }}">All {{ col[1] | lower }} →</a></p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="journals-head">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Journal guide</p>
+      <h2 id="journals-head">Where ancient philosophy is published</h2>
+    </div>
+    <p class="section-note">Research articles mainly on ancient philosophy, counted by hand from Crossref and OpenAlex records.</p>
+  </div>
+  <nav class="pills" aria-label="Journal groups">
+    {%- for g in journals.groups %}
+    <a class="pill{% if loop.first %} is-on{% endif %}" href="/journals/#{{ g.key }}">{{ g.label }} <span class="count">{{ g.journals.length }}</span></a>
+    {%- endfor %}
+  </nav>
+  <div class="table-box">
+    <table class="jt jt-teaser">
+      <caption class="sr">Ancient philosophy journals with the most ancient philosophy articles since 2021</caption>
+      <thead><tr><th scope="col">Journal</th><th scope="col" class="hide-sm">Focus</th><th scope="col">Articles since 2021</th><th scope="col" class="num hide-sm">2016–20</th><th scope="col" class="num">Share</th></tr></thead>
+      <tbody>
+        {%- for j in journals.top %}
+        <tr>
+          <th scope="row"><a href="{{ j.url }}">{{ j.name }}</a></th>
+          <td class="muted hide-sm">{{ j.focus }}</td>
+          <td><span class="bar-cell"><b>{{ j.since2021 }}</b><span class="track"><span class="bar" style="--w: {{ j.since2021Num | pct(journals.maxSince2021) }}%"></span></span></span></td>
+          <td class="num hide-sm">{{ j.prev }}</td>
+          <td class="num">{{ j.share | replace(".0%", "%") }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="under-table">
+    <p class="muted">Showing 8 of {{ journals.ancientCount }}, by articles since 2021. Share is ancient philosophy articles as a share of all research articles.</p>
+    <p><a class="strong" href="/journals/">Full guide: {{ journals.count }} journals, with policies and review times</a> · Heard back from a journal? <a href="{{ site.links.apaSurveyForm }}">Report it to the APA Journal Surveys</a></p>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+# Old WordPress addresses that now live elsewhere. GitHub Pages has no server
+# redirects, so each gets a small page that forwards at once (search engines
+# treat an immediate refresh plus a canonical link as a permanent move).
+pagination:
+  data: redirects
+  size: 1
+  alias: r
+permalink: "{{ r.from }}"
+eleventyExcludeFromCollections: true
+redirects:
+  - { from: "/ancient-philosophy-calendar/", to: "/calendar/" }
+  - { from: "/cfps-calendar/", to: "/calls-for-papers/" }
+  - { from: "/ancient-philosophy-journals/", to: "/journals/" }
+  - { from: "/yop-poll-archive/", to: "/" }
+  - { from: "/category/scholarship/", to: "/archive/" }
+  - { from: "/category/teaching/", to: "/archive/" }
+  - { from: "/category/uncategorized/", to: "/archive/" }
+  - { from: "/blog/", to: "/archive/" }
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved</title>
+<link rel="canonical" href="{{ site.url }}{{ r.to }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ r.to }}">
+<script>location.replace({{ (site.base + r.to) | dump | safe }} + location.hash)</script>
+</head>
+<body><p>This page has moved to <a href="{{ r.to }}">{{ site.url }}{{ r.to }}</a>.</p></body>
+</html>

@@ -1,0 +1,22 @@
+<section class="wrap hero">
+  <div class="hero-text">
+    <h1>Ancient and medieval philosophy, <span class="accent">on one calendar.</span></h1>
+    <p class="tagline">Resources for teaching and scholarship in ancient philosophy, run by <a href="{{ site.author.url }}">Caleb Cohoe</a>, Professor of <a href="{{ site.links.philosophyDept }}">Philosophy</a> at <a href="{{ site.links.msuDenver }}">MSU Denver</a>.</p>
+    <p class="motto" lang="grc">τοῦ βλόγου δ᾿ ἐόντος ξυνοῦ, ζώουσι οἱ πολλοὶ ὡς ἰδίην ἔχοντες φρόνησιν.</p>
+    <p class="actions"><a class="btn btn-clay" href="/calendar/">Browse the calendar</a><a class="btn btn-line" href="/journals/">Open the journal guide</a></p>
+  </div>
+  {%- if calendar.nextDeadlines.length %}
+  <aside class="next" aria-label="Next deadline">
+    {%- for e in calendar.nextDeadlines %}
+    {%- set n = calendar.nextDeadlines[loop.index] %}
+    <div class="next-item" data-end="{{ e.endDay }}"{% if not loop.first %} hidden{% endif %}>
+      <p class="label">Next deadline</p>
+      <p class="next-date"><span class="d">{{ e.startDay | day }}</span><span class="m">{{ e.startDay | mon }}</span></p>
+      <p class="next-title">{% if e.url %}<a href="{{ e.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</p>
+      {%- if e.location %}<p class="next-loc">{{ e.location }}</p>{% endif %}
+      {%- if n %}<p class="next-then"><b>Then {{ n | dateSpan(calendar.year) }}:</b> {{ n.title }}</p>{% endif %}
+    </div>
+    {%- endfor %}
+  </aside>
+  {%- endif %}
+</section>

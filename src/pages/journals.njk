@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: /journals/
+title: Journal guide
+heading: Where ancient philosophy is published
+kicker: Journal guide
+eleventyComputed:
+  lede: "Where to send work in ancient philosophy: policies, review times, acceptance rates and article counts for {{ journals.count }} journals, in four groups."
+---
+<div class="wrap section page-body">
+  <div class="journal-tools">
+    <div class="tabs" role="tablist" aria-label="Journal groups">
+      {%- for g in journals.groups %}
+      <button type="button" role="tab" class="pill" id="tab-{{ g.key }}" aria-controls="panel-{{ g.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-tab="{{ g.key }}">{{ g.label }} <span class="count">{{ g.journals.length }}</span></button>
+      {%- endfor %}
+    </div>
+    <label class="search"><span>Find a journal</span><input type="search" id="journal-search" placeholder="e.g. Phronesis" autocomplete="off"></label>
+  </div>
+
+  {%- for g in journals.groups %}
+  <section class="panel" id="panel-{{ g.key }}" role="tabpanel" aria-labelledby="tab-{{ g.key }}" data-panel="{{ g.key }}">
+    <h2 class="panel-head" id="{{ g.key }}">{{ g.label }}</h2>
+    <p class="panel-intro">{{ g.intro | replace("Click a journal's name for its author guidelines.", "Each journal's name links to its author guidelines.") | replace(" Sources and definitions are on the About tab.", "") | replace(" Counts and survey figures are explained on the About tab.", "") }}</p>
+    {% include "partials/journal-table.njk" %}
+  </section>
+  {%- endfor %}
+
+  <section class="notes-box" aria-labelledby="about-figures">
+    <h2 id="about-figures">About these figures</h2>
+    <div class="notes-grid">
+      <div>
+        <h3>Ancient philosophy articles</h3>
+        <p>Research articles, discussion notes and review essays mainly on ancient philosophy (to about 600 CE), from Crossref and OpenAlex records, read and coded by hand. Book reviews and reception studies are not counted; for late-antique and early-Christian journals, only articles on philosophy are counted. 2026 runs to September. <b>Share</b> is ancient philosophy articles as a share of all research articles since 2021.</p>
+      </div>
+      <div>
+        <h3>Survey figures</h3>
+        <p>Author-reported data from the <a href="{{ site.links.apaSurveys }}">APA Journal Surveys</a>, 2018 on. Figures from fewer than 5 surveys are in <span class="few">grey italics</span>. Survey acceptance rates run well above journals' real rates, because accepted authors are more likely to report. Months to decision is marked <span class="fast">fast</span> at 2.5 months or less and <span class="slow">slow</span> at 5 months or more, where there are at least 5 surveys.</p>
+      </div>
+      <div>
+        <h3>Help keep it current</h3>
+        <p>When you hear back from a journal, <a href="{{ site.links.apaSurveyForm }}">fill out an APA Journal Survey</a>. For journal-reported statistics on over 300 philosophy journals, see the <a href="{{ site.links.pjip }}">Philosophy Journal Insight Project</a>. Corrections are welcome: <a href="mailto:{{ site.author.email }}?subject=Journal%20guide">email me</a>. The guide is also available as a <a href="{{ site.sheetUrl }}">Google Sheet</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>

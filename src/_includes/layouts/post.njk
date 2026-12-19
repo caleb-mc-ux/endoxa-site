@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+---
+<article class="wrap section page-body post">
+  <header class="post-head">
+    <p class="kicker"><a href="/archive/">Archive</a> · <time datetime="{{ page.date | isoDate }}">{{ page.date | isoDate | longDate }}</time></p>
+    <h1>{{ title }}</h1>
+  </header>
+  {%- if notice %}<p class="notice">{{ notice | safe }}</p>
+  {%- elif (page.date | year) < 2025 %}<p class="notice">This post is from {{ page.date | year }}. Deadlines and details in it may have passed; see the <a href="/calendar/">calendar</a> for current events.</p>{% endif %}
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+  <p class="post-foot"><a href="/archive/">← All posts</a></p>
+</article>

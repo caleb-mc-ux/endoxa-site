@@ -1,0 +1,19 @@
+{#- expects: months (from calendar.months or calendar.callMonths), filters (list of [key, label, count]) -#}
+<div class="filters" role="group" aria-label="Show">
+  {%- for f in filters %}
+  <button type="button" class="pill" data-filter="{{ f[0] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f[1] }} <span class="count">{{ f[2] }}</span></button>
+  {%- endfor %}
+</div>
+<div class="months" data-filterable>
+  {%- for m in months %}
+  <section class="month" aria-labelledby="m-{{ m.key }}">
+    <h2 class="month-head" id="m-{{ m.key }}">{{ m.label }}</h2>
+    <ul class="evs">
+      {%- for e in m.items %}{% set compact = false %}{% include "partials/event.njk" %}{% endfor %}
+    </ul>
+  </section>
+  {%- else %}
+  <p class="empty">Nothing listed yet. Check back soon, or <a href="mailto:{{ site.eventsEmail }}?subject=Event%20listing">send in an event</a>.</p>
+  {%- endfor %}
+  <p class="empty" data-empty-note hidden>Nothing of this kind is listed at the moment.</p>
+</div>

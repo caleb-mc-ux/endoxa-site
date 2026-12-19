@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+permalink: /calendar/
+title: Calendar
+heading: Calendar
+kicker: Ancient and medieval philosophy events
+lede: Conferences, workshops, talks and seminars from around the world, with calls for papers and fellowship deadlines. Times are shown in your own time zone.
+---
+<div class="wrap section page-body">
+  <div class="aside-row">
+    <p class="section-links"><a class="strong" href="{{ site.calendar.subscribe }}">Subscribe in Google Calendar</a> · <a href="{{ site.calendar.ics }}">iCal feed</a> (Apple Calendar, Outlook) · <a href="mailto:{{ site.eventsEmail }}?subject=Event%20listing">Submit an event</a></p>
+  </div>
+  {%- set months = calendar.months %}
+  {%- set filters = [["all", "Everything", calendar.counts.all], ["cfp", "Calls for papers", calendar.counts.cfp], ["event", "Talks & conferences", calendar.counts.event], ["funding", "Fellowships & grants", calendar.counts.funding]] %}
+  {% include "partials/event-list.njk" %}
+</div>
