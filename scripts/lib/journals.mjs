@@ -2,6 +2,7 @@
 // into the records the site renders. Column order can change in the sheet:
 // columns are matched by their header text, not their position.
 import ExcelJS from "exceljs";
+import JSZip from "jszip";
 
 export const GROUPS = [
   { key: "ancient", sheet: "Ancient Philosophy", label: "Ancient philosophy" },
@@ -88,6 +89,54 @@ export function noteText(note) {
   return "";
 }
 
+// Cell notes straight from the workbook's comment parts. Google writes plain
+// <text><t>…</t></text> comments, which ExcelJS reads as empty notes.
+const decodeXml = (s) => s.replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot|apos);/gi, (m, e) => {
+  const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[e.toLowerCase()];
+  if (named) return named;
+  return String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
+});
+const resolve = (base, target) => {
+  if (target.startsWith("/")) return target.slice(1);
+  const parts = base.split("/").slice(0, -1);
+  for (const seg of target.split("/")) { if (seg === "..") parts.pop(); else if (seg !== ".") parts.push(seg); }
+  return parts.join("/");
+};
+const relsOf = async (zip, part) => {
+  const relPath = part.replace(/([^/]+)$/, "_rels/$1.rels");
+  const xml = await zip.file(relPath)?.async("string");
+  const out = {};
+  for (const m of (xml || "").matchAll(/<Relationship\b[^>]*>/g)) {
+    const id = m[0].match(/Id="([^"]+)"/)?.[1], target = m[0].match(/Target="([^"]+)"/)?.[1], type = m[0].match(/Type="([^"]+)"/)?.[1] || "";
+    if (id && target) out[id] = { target: resolve(part, target), type };
+  }
+  return out;
+};
+export async function readNotes(buffer) {
+  const notes = new Map();                       // sheet name -> Map(cell address -> text)
+  const zip = await JSZip.loadAsync(buffer);
+  const wbXml = await zip.file("xl/workbook.xml")?.async("string");
+  if (!wbXml) return notes;
+  const wbRels = await relsOf(zip, "xl/workbook.xml");
+  for (const m of wbXml.matchAll(/<sheet\b[^>]*>/g)) {
+    const name = decodeXml(m[0].match(/name="([^"]*)"/)?.[1] || "");
+    const rid = m[0].match(/r:id="([^"]+)"/)?.[1];
+    const sheetPart = wbRels[rid]?.target;
+    if (!sheetPart) continue;
+    const sheetRels = await relsOf(zip, sheetPart);
+    const commentsPart = Object.values(sheetRels).find((r) => r.type.endsWith("/comments"))?.target;
+    const xml = commentsPart && await zip.file(commentsPart)?.async("string");
+    if (!xml) continue;
+    const map = new Map();
+    for (const c of xml.matchAll(/<comment\b[^>]*\bref="([A-Z]+[0-9]+)"[^>]*>([\s\S]*?)<\/comment>/g)) {
+      const text = [...c[2].matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => decodeXml(t[1])).join("").trim();
+      if (text) map.set(c[1], text);
+    }
+    notes.set(name, map);
+  }
+  return notes;
+}
+
 const toNumber = (s) => {
   if (s === "" || s == null) return null;
   const n = Number(String(s).replace(/[%,]/g, ""));
@@ -97,6 +146,7 @@ const toNumber = (s) => {
 export async function parseWorkbook(buffer) {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.load(buffer);
+  const notes = await readNotes(buffer);
   const groups = [];
   for (const g of GROUPS) {
     const ws = wb.getWorksheet(g.sheet);
@@ -128,7 +178,8 @@ export async function parseWorkbook(buffer) {
         j[key] = text;
         if (NUMERIC.has(key)) j[key + "Num"] = toNumber(text);
         if (key === "oaType") {
-          const note = noteText(row.getCell(c).note);
+          const cell = row.getCell(c);
+          const note = notes.get(g.sheet)?.get(cell.address) || noteText(cell.note);
           if (note) j.oaTypeNote = note;
         }
       }
