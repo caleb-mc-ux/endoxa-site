@@ -39,10 +39,10 @@
       <td class="num">{{ j.share | replace(".0%", "%") }}</td>
       {%- if not gen %}
       <td class="hide-md small">{{ j.peerReview or "—" }}</td>
-      <td class="hide-md small">{{ j.openAccess or "—" }}{% if j.oaType %}<span class="pjip">PJIP: {{ j.oaType }}</span>{% endif %}</td>
+      <td class="hide-md small">{{ j.openAccess or "—" }}{% if j.oaType %}<span class="pjip">PJIP: {{ j.oaType }}{% if j.oaTypeNote %} <span class="disputed">(disputed, see Details)</span>{% endif %}</span>{% endif %}</td>
       <td class="hide-md small idx">{% for x in j.indexed %}<abbr class="ix" title="{{ x.long }}">{{ x.short }}</abbr>{% else %}{{ "Neither" if j.indexKnown else "—" }}{% endfor %}</td>
       {%- else %}
-      <td class="hide-md small oa">{{ j.oaType or "—" }}</td>
+      <td class="hide-md small oa">{{ j.oaType or "—" }}{% if j.oaTypeNote %} <span class="disputed">(disputed, see Details)</span>{% endif %}</td>
       {%- endif %}
       <td class="num{% if fewSurveys %} few{% endif %}">{{ j.surveys or "—" }}</td>
       {%- if gen %}<td class="num hide-md{% if fewSurveys %} few{% endif %}">{{ j.surveyAcceptance or "—" }}</td>{% endif %}
@@ -54,7 +54,7 @@
         <dl class="facts">
           {%- set facts = [
             ["How to submit", j.submit], ["Length limit", j.length], ["Abstract", j.abstract], ["Languages", j.languages],
-            ["Peer review", j.peerReview], ["Open access", j.openAccess], ["Open access type (PJIP)", j.oaType],
+            ["Peer review", j.peerReview], ["Open access", j.openAccess], ["Open access type (PJIP)", (j.oaType + (". " + j.oaTypeNote if j.oaTypeNote else "")) if j.oaType else ""],
             ["Indexed in (PJIP)", (j.indexed | join(", ", "long")) or ("Neither Web of Science nor Scopus" if j.indexKnown else "")], ["Publisher", j.publisher],
             ["Acceptance rate (reported by the journal)", j.reportedAcceptance], ["Timing (reported by the journal)", j.reportedTiming],
             ["Survey acceptance", j.surveyAcceptance], ["Months to publication", j.monthsToPublication], ["Referee reports per paper", j.refereeReports],
