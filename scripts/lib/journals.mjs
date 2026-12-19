@@ -80,6 +80,14 @@ export function cellLink(cell) {
   return "";
 }
 
+// A cell note, as ExcelJS reads it: a string or { texts: [{ text }] }.
+export function noteText(note) {
+  if (!note) return "";
+  if (typeof note === "string") return note.trim();
+  if (Array.isArray(note.texts)) return note.texts.map((t) => t.text || "").join("").trim();
+  return "";
+}
+
 const toNumber = (s) => {
   if (s === "" || s == null) return null;
   const n = Number(String(s).replace(/[%,]/g, ""));
@@ -119,6 +127,10 @@ export async function parseWorkbook(buffer) {
         const text = cellText(row.getCell(c));
         j[key] = text;
         if (NUMERIC.has(key)) j[key + "Num"] = toNumber(text);
+        if (key === "oaType") {
+          const note = noteText(row.getCell(c).note);
+          if (note) j.oaTypeNote = note;
+        }
       }
       j.shareNum = toNumber(j.share);
       j.isNew = /^new to the list/i.test(j.notes || "");

@@ -27,5 +27,9 @@ for (const [tab, rows] of Object.entries(src.tabs)) {
     });
   });
 }
+for (const [ref, text] of Object.entries(src.notes || {})) {
+  const [tab, addr] = ref.split("!");
+  wb.getWorksheet(tab).getCell(addr).note = text;
+}
 await wb.xlsx.writeFile(new URL("./journals-sample.xlsx", import.meta.url).pathname);
 console.log("wrote fixtures/journals-sample.xlsx");

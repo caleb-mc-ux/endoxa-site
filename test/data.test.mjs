@@ -51,4 +51,8 @@ test("journal workbook: groups, links and formatted numbers", async () => {
   assert.match(ppr.reportedAcceptance, /^12% \(journal-reported, via PJIP\)$/);
   const polis = data.groups[0].journals.find((j) => j.name === "Polis");
   assert.equal(polis.reportedTiming, "Desk rejections within one month"); // the journal's own figure stays
+  const cp = data.groups[2].journals.find((j) => j.name === "Classical Philology");
+  assert.equal(cp.oaType, "Diamond");
+  assert.match(cp.oaTypeNote, /^Journal site, checked 19 December 2026: .*hybrid, not Diamond/);
+  assert.equal(data.groups[2].journals.find((j) => j.name === "Phoenix").oaTypeNote, undefined);
 });
