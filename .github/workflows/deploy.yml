@@ -1,0 +1,68 @@
+name: Build and publish the site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 10 * * *"   # every day at 10:41 UTC, early morning in the Americas
+  workflow_dispatch:         # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write            # to save the refreshed data snapshot
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+
+      - name: Fetch the calendar and the journal sheet
+        run: npm run fetch
+
+      # Saving the snapshot keeps a history of the data and counts as activity,
+      # so GitHub doesn't switch off the daily schedule after 60 quiet days.
+      - name: Save the refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh calendar and journal data"
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 45 * 24 * 3600 )) ]; then
+            git commit --allow-empty -m "Keep the daily rebuild active"
+          fi
+          git push || (git pull --rebase && git push) || echo "Could not save the snapshot; the site is still built from it."
+
+      - run: npm test
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build
+        run: npm run build
+        env:
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
