@@ -13,6 +13,9 @@
       {%- if not gen %}
       <th scope="col" class="hide-md">Peer review</th>
       <th scope="col" class="hide-md">Open access</th>
+      <th scope="col" class="hide-md"><abbr title="Indexed in Web of Science or Scopus, from the Philosophy Journal Insight Project">Indexed</abbr></th>
+      {%- else %}
+      <th scope="col" class="hide-md"><abbr title="Open access type, from the Philosophy Journal Insight Project">Open access</abbr></th>
       {%- endif %}
       <th scope="col" class="num"><button type="button" data-sort="surveys" data-type="num"><abbr title="APA Journal Surveys reports since 2018">Surveys</abbr></button></th>
       {%- if gen %}<th scope="col" class="num hide-md">Survey acceptance</th>{% endif %}
@@ -36,7 +39,10 @@
       <td class="num">{{ j.share | replace(".0%", "%") }}</td>
       {%- if not gen %}
       <td class="hide-md small">{{ j.peerReview or "—" }}</td>
-      <td class="hide-md small">{{ j.openAccess or "—" }}</td>
+      <td class="hide-md small">{{ j.openAccess or "—" }}{% if j.oaType %}<span class="pjip">PJIP: {{ j.oaType }}</span>{% endif %}</td>
+      <td class="hide-md small idx">{% for x in j.indexed %}<abbr class="ix" title="{{ x.long }}">{{ x.short }}</abbr>{% else %}{{ "Neither" if j.indexKnown else "—" }}{% endfor %}</td>
+      {%- else %}
+      <td class="hide-md small oa">{{ j.oaType or "—" }}</td>
       {%- endif %}
       <td class="num{% if fewSurveys %} few{% endif %}">{{ j.surveys or "—" }}</td>
       {%- if gen %}<td class="num hide-md{% if fewSurveys %} few{% endif %}">{{ j.surveyAcceptance or "—" }}</td>{% endif %}
@@ -44,11 +50,12 @@
       <td class="more-cell"><button type="button" class="more" aria-expanded="false" aria-controls="d-{{ g.key }}-{{ loop.index }}">Details<span class="sr"> for {{ j.name }}</span></button></td>
     </tr>
     <tr class="detail" id="d-{{ g.key }}-{{ loop.index }}">
-      <td colspan="{{ 9 if not gen else 9 }}">
+      <td colspan="{{ 10 }}">
         <dl class="facts">
           {%- set facts = [
             ["How to submit", j.submit], ["Length limit", j.length], ["Abstract", j.abstract], ["Languages", j.languages],
-            ["Peer review", j.peerReview], ["Open access", j.openAccess], ["Publisher", j.publisher],
+            ["Peer review", j.peerReview], ["Open access", j.openAccess], ["Open access type (PJIP)", j.oaType],
+            ["Indexed in (PJIP)", (j.indexed | join(", ", "long")) or ("Neither Web of Science nor Scopus" if j.indexKnown else "")], ["Publisher", j.publisher],
             ["Acceptance rate (reported by the journal)", j.reportedAcceptance], ["Timing (reported by the journal)", j.reportedTiming],
             ["Survey acceptance", j.surveyAcceptance], ["Months to publication", j.monthsToPublication], ["Referee reports per paper", j.refereeReports],
             ["Comment quality (out of 5)", j.commentQuality], ["Editor experience (out of 5)", j.editorExperience]
