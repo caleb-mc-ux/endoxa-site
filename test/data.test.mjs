@@ -44,4 +44,11 @@ test("journal workbook: groups, links and formatted numbers", async () => {
   const dialogoi = data.groups[0].journals.find((j) => j.name.startsWith("Ancient Philosophy Today"));
   assert.equal(dialogoi.monthsToDecision, "5.0");      // keeps the sheet's one decimal
   assert.equal(data.groups[3].journals[0].howOften, "Several a year");
+  assert.equal(ap.oaType, "Hybrid");                  // PJIP columns
+  assert.equal(ap.wos, "No");
+  assert.equal(ap.scopus, "Yes");
+  const ppr = data.groups[3].journals.find((j) => j.name === "Philosophy and Phenomenological Research");
+  assert.match(ppr.reportedAcceptance, /^12% \(journal-reported, via PJIP\)$/);
+  const polis = data.groups[0].journals.find((j) => j.name === "Polis");
+  assert.equal(polis.reportedTiming, "Desk rejections within one month"); // the journal's own figure stays
 });
