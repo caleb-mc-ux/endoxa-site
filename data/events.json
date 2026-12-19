@@ -451,9 +451,14 @@
       "end": "2027-01-31",
       "startDay": "2027-01-31",
       "endDay": "2027-01-31",
-      "location": "",
-      "description": "",
-      "links": []
+      "location": "Corpus Christi College, Oxford",
+      "description": "<b>2027 Philosophising with the Greats</b> — two-day international conference of ancient philosophy, Corpus Christi College, Oxford, 28–29 June 2027 (in person, open to all; fourth iteration).<br><br>\n<b>CFP for PhD students and early-career philosophers</b><br>\n<b>Deadline:</b> 31 January 2027 (no time stated). Decisions notified by 1 March 2027.<br>\n<b>Submit:</b> an abstract of up to 1,000 words on a presentation topic in line with the conference theme (blind-reviewed by an assessment committee). Email your name, affiliation, presentation title and submission file (PDF or DOCX), attesting to your status as a PhD candidate or early-career academic. Subject line: \"2027 Philosophising with the Greats Submission\". Send to Ben Conover, benjamin.conover@slu.edu (also the contact for questions).<br>\n<b>Award:</b> two presenters selected; the conference funds accommodation (incl. breakfast) in Corpus Christi for the nights of 28 and 29 June and contributes £100 towards travel and other costs.<br><br>\n<b>Theme:</b> \"current work in ancient philosophy that engages (in content or in method) with contemporary philosophy, as well as work in contemporary philosophy that significantly draws on ancient philosophical ideas\" (aligned with the journal Ancient Philosophy Today: DIALOGOI).<br>\n<b>Invited speakers:</b> Barbara Vetter (FU Berlin), \"Agency Within Limits\"; Klaus Corcilius (Tübingen), \"Practical Principles in Aristotle\"; Phil Corkum (Alberta), \"Ambiguity and Historiography\"; Otávio Bueno (Miami), \"The Philosophical Significance of (Neo-)Pyrrhonism\"; Nat Stein (Florida State), \"Plato on the Border Between Perception and Judgment\"; Vanessa Triviño (Complutense Madrid per the conference site; PhilEvents says Universidad Rey Juan Carlos).<br>\n<b>Organisers:</b> Anna Marmodoro (Saint Louis University) and John Pemberton (Durham).<br>\n<b>Register to attend:</b> https://forms.gle/iDe1vcNbkxcBzpXe9<br><br>\n<b>Sources:</b> conference site https://www.withthegreats.org/ (read 19 Dec 2026); PhilEvents CFP https://philevents.org/event/show/154685 and conference https://philevents.org/event/show/154681. Originally added from PhilEvents summary, 2026-10-17 (listings 142197/142201).<br>\nUpdated 2026-12-19: description expanded with full CFP details from withthegreats.org and PhilEvents 154685 (deadline unchanged).",
+      "links": [
+        "https://forms.gle/iDe1vcNbkxcBzpXe9",
+        "https://www.withthegreats.org/",
+        "https://philevents.org/event/show/154685",
+        "https://philevents.org/event/show/154681"
+      ]
     },
     {
       "id": "nb071le7b67feh2gimnkjc2jf0@google.com",
@@ -911,19 +916,6 @@
       "links": []
     },
     {
-      "id": "sutjgt1cp33ds1eu93c00uji9o@google.com",
-      "kind": "cfp",
-      "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
-      "allDay": true,
-      "start": "2027-04-05",
-      "end": "2027-04-05",
-      "startDay": "2027-04-05",
-      "endDay": "2027-04-05",
-      "location": "Munich Center for Mathematical Philosophy, LMU Munich (conference Apr 5–7, 2027)",
-      "description": "Conference CFP; PhilEvents lists submission deadline April 5, 2027 (same as conference start — deadline date may be a listing error, verify on PhilEvents).",
-      "links": []
-    },
-    {
       "id": "hi96h6afo54gd94f1kqgc5rdgs@google.com",
       "kind": "event",
       "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
@@ -934,6 +926,19 @@
       "endDay": "2027-04-07",
       "location": "Munich Center for Mathematical Philosophy, LMU Munich",
       "description": "Conference, April 5–7, 2027.",
+      "links": []
+    },
+    {
+      "id": "sutjgt1cp33ds1eu93c00uji9o@google.com",
+      "kind": "cfp",
+      "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
+      "allDay": true,
+      "start": "2027-04-05",
+      "end": "2027-04-05",
+      "startDay": "2027-04-05",
+      "endDay": "2027-04-05",
+      "location": "Munich Center for Mathematical Philosophy, LMU Munich (conference Apr 5–7, 2027)",
+      "description": "Conference CFP; PhilEvents lists submission deadline April 5, 2027 (same as conference start — deadline date may be a listing error, verify on PhilEvents).",
       "links": []
     },
     {
