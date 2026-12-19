@@ -1118,19 +1118,6 @@
       "links": []
     },
     {
-      "id": "hi96h6afo54gd94f1kqgc5rdgs@google.com",
-      "kind": "event",
-      "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
-      "allDay": true,
-      "start": "2027-04-05",
-      "end": "2027-04-07",
-      "startDay": "2027-04-05",
-      "endDay": "2027-04-07",
-      "location": "Munich Center for Mathematical Philosophy, LMU Munich",
-      "description": "Conference, April 5–7, 2027.",
-      "links": []
-    },
-    {
       "id": "sutjgt1cp33ds1eu93c00uji9o@google.com",
       "kind": "cfp",
       "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
@@ -1141,6 +1128,19 @@
       "endDay": "2027-04-05",
       "location": "Munich Center for Mathematical Philosophy, LMU Munich (conference Apr 5–7, 2027)",
       "description": "Conference CFP; PhilEvents lists submission deadline April 5, 2027 (same as conference start — deadline date may be a listing error, verify on PhilEvents).",
+      "links": []
+    },
+    {
+      "id": "hi96h6afo54gd94f1kqgc5rdgs@google.com",
+      "kind": "event",
+      "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
+      "allDay": true,
+      "start": "2027-04-05",
+      "end": "2027-04-07",
+      "startDay": "2027-04-05",
+      "endDay": "2027-04-07",
+      "location": "Munich Center for Mathematical Philosophy, LMU Munich",
+      "description": "Conference, April 5–7, 2027.",
       "links": []
     },
     {
