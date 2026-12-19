@@ -1,0 +1,11 @@
+---
+title: "Update to Ancient Philosophy Journal Listings"
+date: 2019-11-05T23:27:38Z
+permalink: "/2019/11/05/update-to-ancient-philosophy-journal-listings/"
+categories: ["Scholarship"]
+notice: "This is an earlier post about the journal list. The current version is the <a href=\"/journals/\">journal guide</a>, updated December 2026."
+wordpress_id: 421
+---
+I have updated my [ancient philosophy journal listings](https://docs.google.com/spreadsheets/d/1-3ac9Z3Kh9qTc8cHmCO2Sdf5B7xc2ZTYvTIdSp7_-Ks/edit?usp=sharing) to more prominently include several generalist journals on the first sheet: [Australasian Journal of Philosophy](https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=rajp20), [Ergo](http://quod.lib.umich.edu/e/ergo/submit), [Philosophers’ Imprint](https://www.philosophersimprint.org/about.html#submissions), and [Philosophical Quarterly](https://academic.oup.com/pq/pages/General_Instructions). These journals are all well-regarded  and have quick turnaround times, with all of them averaging less than 2.5 months to decision. They have also all fairly consistently published articles on Greek and Roman philosophy and are [committed](/2019/06/10/australasian-journal-of-philosophy-now-encouraging-history-of-philosophy-submissions/) to doing so. Both [Ergo](http://quod.lib.umich.edu/e/ergo/submit) and [Philosophers’ Imprint](https://www.philosophersimprint.org/about.html#submissions) are open access, without requiring the author to pay any fees (though [Philosophers’ Imprint](https://www.philosophersimprint.org/about.html#submissions) does have a $20 USD submission fee). [Ergo](http://quod.lib.umich.edu/e/ergo/submit) is also triple anonymous, so that neither editors nor referees know the identity of authors, something which is not true, to my knowledge, of any of the specialist ancient philosophy journals or history of philosophy journals.
+
+For a broad, crowd-sourced listing of philosophy journals, readers may be interested in this [editable spreadsheet](https://docs.google.com/spreadsheets/d/1zkgDH25GkItRpXE65XSsce0S2Mf4wzp_XxJE4r8az0g/edit#gid=0) of all philosophy journals (h/t [dailynous](http://dailynous.com/2019/10/03/philosophy-journals-crowdsourced-guide-authors/)).
