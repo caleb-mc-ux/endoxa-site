@@ -16,7 +16,7 @@ permalink: /
         {%- for e in calendar.sixWeeks[col[0]] %}{% set compact = true %}{% include "partials/event.njk" %}{% else %}
         <li class="empty">Nothing in the next six weeks.</li>{% endfor %}
       </ul>
-      <p class="col-more"><a href="{{ col[2] }}">All {{ col[1] | lower }} →</a></p>
+      <p class="col-more"><a href="{{ col[2] }}">All {{ col[1] | lower }}<svg class="arr" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1.5 13.5 5 10 8.5"/></svg></a></p>
     </div>
     {%- endfor %}
   </div>

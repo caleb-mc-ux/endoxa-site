@@ -81,6 +81,7 @@ main { display: block; outline: none; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 40px; margin-bottom: 26px; }
 .section-head h2 { margin: 0; font: 400 clamp(34px, 4vw, 48px)/1.05 var(--display); }
 .section-links { margin: 0; font-size: 15px; color: var(--muted); }
+.section-links a, .section-links a.strong { font-weight: 600; color: var(--clay-text); }
 .section-note { margin: 0; max-width: 400px; font-size: 15px; color: var(--muted); }
 .kicker { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--clay-text); }
 .strong { font-weight: 600; color: var(--clay-text); }
@@ -205,6 +206,9 @@ html:not(.js) .more-cell { display: none; }
 .notice a { color: var(--clay-text); font-weight: 600; }
 .post-foot { margin-top: 40px; font-weight: 600; }
 .post-foot a { color: var(--clay-text); }
+/* Arrows are drawn, not typed: the bundled font subsets have no arrow glyphs. */
+.arr { display: inline-block; width: .95em; height: .6em; margin-left: .3em; vertical-align: .08em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.arr-back { margin: 0 .3em 0 0; transform: scaleX(-1); }
 .year { margin-bottom: 30px; }
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
