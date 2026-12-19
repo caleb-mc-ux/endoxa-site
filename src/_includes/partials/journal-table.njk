@@ -1,0 +1,65 @@
+{#- expects: g (a journal group) -#}
+{%- set gen = g.key == "generalist" %}
+<div class="table-box">
+<table class="jt jt-full" data-sortable>
+  <caption class="sr">{{ g.label }} journals</caption>
+  <thead>
+    <tr>
+      <th scope="col" class="col-name"><button type="button" data-sort="name" data-type="text">Journal</button></th>
+      {%- if gen %}<th scope="col"><button type="button" data-sort="often" data-type="num">How often</button></th>{% endif %}
+      <th scope="col"><button type="button" data-sort="since" data-type="num">Since 2021</button></th>
+      <th scope="col" class="num hide-sm nowrap"><button type="button" data-sort="prev" data-type="num">2016–20</button></th>
+      <th scope="col" class="num"><button type="button" data-sort="share" data-type="num">Share</button></th>
+      {%- if not gen %}
+      <th scope="col" class="hide-md">Peer review</th>
+      <th scope="col" class="hide-md">Open access</th>
+      {%- endif %}
+      <th scope="col" class="num"><button type="button" data-sort="surveys" data-type="num"><abbr title="APA Journal Surveys reports since 2018">Surveys</abbr></button></th>
+      {%- if gen %}<th scope="col" class="num hide-md">Survey acceptance</th>{% endif %}
+      <th scope="col" class="num"><button type="button" data-sort="months" data-type="num">Months to decision</button></th>
+      <th scope="col"><span class="sr">More</span></th>
+    </tr>
+  </thead>
+  {%- for j in g.journals %}
+  {%- set fewSurveys = j.surveysNum and j.surveysNum < 5 %}
+  {%- set speed = "" %}
+  {%- if j.surveysNum >= 5 and j.monthsToDecisionNum !== null %}{% if j.monthsToDecisionNum <= 2.5 %}{% set speed = "fast" %}{% elif j.monthsToDecisionNum >= 5 %}{% set speed = "slow" %}{% endif %}{% endif %}
+  <tbody class="jrow" data-name="{{ j.name | lower }}" data-since="{{ j.since2021Num }}" data-prev="{{ j.prevNum }}" data-share="{{ j.shareNum }}" data-surveys="{{ j.surveysNum if j.surveysNum !== null else -1 }}" data-months="{{ j.monthsToDecisionNum if j.monthsToDecisionNum !== null else 999 }}" data-often="{{ j.since2021Num }}">
+    <tr>
+      <th scope="row" class="col-name">
+        <a href="{{ j.url }}">{{ j.name }}</a>{% if j.isNew %} <span class="tag">New</span>{% endif %}
+        <span class="sub">{{ j.publisher if gen else j.focus }}</span>
+      </th>
+      {%- if gen %}<td>{{ j.howOften }}</td>{% endif %}
+      <td><span class="bar-cell"><b>{{ j.since2021 }}</b><span class="track"><span class="bar" style="--w: {{ j.since2021Num | pct(journals.maxSince2021) }}%"></span></span></span></td>
+      <td class="num hide-sm">{{ j.prev }}</td>
+      <td class="num">{{ j.share | replace(".0%", "%") }}</td>
+      {%- if not gen %}
+      <td class="hide-md small">{{ j.peerReview or "—" }}</td>
+      <td class="hide-md small">{{ j.openAccess or "—" }}</td>
+      {%- endif %}
+      <td class="num{% if fewSurveys %} few{% endif %}">{{ j.surveys or "—" }}</td>
+      {%- if gen %}<td class="num hide-md{% if fewSurveys %} few{% endif %}">{{ j.surveyAcceptance or "—" }}</td>{% endif %}
+      <td class="num{% if fewSurveys %} few{% endif %}{% if speed %} {{ speed }}{% endif %}">{{ j.monthsToDecision or "—" }}</td>
+      <td class="more-cell"><button type="button" class="more" aria-expanded="false" aria-controls="d-{{ g.key }}-{{ loop.index }}">Details<span class="sr"> for {{ j.name }}</span></button></td>
+    </tr>
+    <tr class="detail" id="d-{{ g.key }}-{{ loop.index }}">
+      <td colspan="{{ 9 if not gen else 9 }}">
+        <dl class="facts">
+          {%- set facts = [
+            ["How to submit", j.submit], ["Length limit", j.length], ["Abstract", j.abstract], ["Languages", j.languages],
+            ["Peer review", j.peerReview], ["Open access", j.openAccess], ["Publisher", j.publisher],
+            ["Acceptance rate (reported by the journal)", j.reportedAcceptance], ["Timing (reported by the journal)", j.reportedTiming],
+            ["Survey acceptance", j.surveyAcceptance], ["Months to publication", j.monthsToPublication], ["Referee reports per paper", j.refereeReports],
+            ["Comment quality (out of 5)", j.commentQuality], ["Editor experience (out of 5)", j.editorExperience]
+          ] %}
+          {%- for f in facts %}{% if f[1] %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endif %}{% endfor %}
+          {%- if j.notes %}<div class="wide"><dt>Notes</dt><dd>{{ j.notes }}</dd></div>{% endif %}
+        </dl>
+        <p class="detail-links"><a href="{{ j.url }}">Author guidelines at {{ j.url | hostname }}</a>{% if j.surveysNum %} · Survey figures from {{ j.surveys }} report{% if j.surveysNum != 1 %}s{% endif %}{% if fewSurveys %} (fewer than 5, so treat with caution){% endif %}{% endif %}</p>
+      </td>
+    </tr>
+  </tbody>
+  {%- endfor %}
+</table>
+</div>
