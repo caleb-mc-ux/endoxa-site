@@ -38,6 +38,7 @@
     {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
     <h1>{{ heading }}</h1>
     {% if lede %}<p class="lede">{{ lede | safe }}</p>{% endif %}
+    {% if sheetButton %}<p class="actions head-actions"><a class="btn btn-clay" href="{{ site.sheetUrl }}">Open the full guide in Google Sheets</a></p>{% endif %}
   </div>
   {% endif %}
 </div>

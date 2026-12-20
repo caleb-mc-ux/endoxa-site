@@ -72,6 +72,7 @@ main { display: block; outline: none; }
 .page-head { padding-top: 26px; padding-bottom: 54px; }
 .page-head h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 66px)/1.05 var(--display); max-width: 18ch; }
 .page-head .kicker { color: var(--clay-soft); }
+.head-actions { margin-top: 24px; }
 .lede { margin: 18px 0 0; max-width: 720px; font-size: 18px; color: var(--on-dark); }
 
 /* ---------- Sections ---------- */
