@@ -2,7 +2,7 @@
 // (or as text-encoded copies, <slug>.docx.b64, which the build turns back into files).
 
 const LAGL = "https://livingagoodlife.com/fall2026";
-const AAL = "The Ancient Art of Living";
+const AAL = "The Ancient Arts of Living";
 
 const plato = [
   {
