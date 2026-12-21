@@ -1,0 +1,139 @@
+---
+layout: layouts/base.njk
+permalink: /teaching/
+title: Teaching
+heading: Teaching philosophy as a way of life
+kicker: Teaching materials
+description: Exercises, assignments and semester projects for teaching ancient and medieval philosophy as a way of life, free to use and adapt under CC BY-NC 4.0.
+lede: Exercises, assignments and semester projects from my courses at MSU Denver, for anyone teaching ancient and medieval philosophy as a way of life. Each comes as an editable Word file and a PDF, free to use and adapt for teaching.
+---
+{%- macro downloads(slug, label) -%}
+<p class="dl">{% if label %}<span class="dl-label">{{ label }}</span>{% endif %}<a href="/teaching/files/{{ slug }}.docx" download>Word</a><a href="/teaching/files/{{ slug }}.pdf">PDF</a></p>
+{%- endmacro -%}
+{%- macro item(it, lvl=4) -%}
+<article class="tm{% if it.stoicWeek %} tm-wide{% endif %}" id="{{ it.slug }}">
+  <h{{ lvl }} class="tm-title">{{ it.title }}</h{{ lvl }}>
+  {% if it.texts %}<p class="tm-texts">{{ it.texts }}</p>{% endif %}
+  <p class="tm-desc">{{ it.desc | safe }}</p>
+  {% if it.format or it.course %}<p class="tm-format">{{ it.format }}{% if it.format and it.course %} · {% endif %}{% if it.course %}From <i>{{ it.course }}</i>{% endif %}</p>{% endif %}
+  {{ downloads(it.slug) }}
+  {% if it.credit %}<p class="tm-credit">{{ it.credit }}</p>{% endif %}
+  {% if it.other %}<ul class="tm-other">{% for o in it.other %}<li><a href="{{ o.url }}">{{ o.label }}</a></li>{% endfor %}</ul>{% endif %}
+  {% if it.stoicWeek %}
+  <div class="tm-related">
+    <p class="tm-related-head">Other Stoic weeks</p>
+    <p class="tm-related-intro">{{ teaching.stoicWeek.intro }}</p>
+    <ul>
+      {%- for l in teaching.stoicWeek.links %}
+      <li><a href="{{ l.url }}">{{ l.label }}</a>{% for m in l.more %}, <a href="{{ m.url }}">{{ m.label }}</a>{% endfor %}. <span class="muted">{{ l.note }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</article>
+{%- endmacro -%}
+
+<nav class="wrap teach-nav" aria-label="On this page">
+  <ul class="pills">
+    <li><a class="pill" href="#exercises">Exercises</a></li>
+    <li><a class="pill" href="#assignments">Assignments</a></li>
+    <li><a class="pill" href="#projects">Semester projects</a></li>
+    <li><a class="pill" href="#courses">Courses</a></li>
+    <li><a class="pill" href="#elsewhere">Other collections</a></li>
+  </ul>
+</nav>
+
+<div class="wrap teach-intro">
+  <p><strong>Using these.</strong> Everything here is shared under a <a href="{{ teaching.license.url }}">{{ teaching.license.name }}</a> license: copy it, change it and use it in your classes, with credit, but not for commercial purposes. Several items adapt other people’s work; their credit lines name them, so please keep those lines. Deadlines are given as course weeks or “next class” rather than dates, so they can be fitted to your own calendar.</p>
+  <p>If you use something here, or find a mistake, I would be glad to hear about it: <a href="{{ site.author.url }}">Caleb Cohoe</a>.</p>
+</div>
+
+<section class="wrap section teach-section" id="exercises" aria-labelledby="exercises-head">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Practices to try</p>
+      <h2 id="exercises-head">Exercises</h2>
+    </div>
+    <p class="section-note">Students try out a philosopher’s way of living for a day or a week, then reflect in writing on what happened.</p>
+  </div>
+  {%- for g in teaching.exercises %}
+  <div class="tm-group" id="{{ g.id }}">
+    <h3 class="tm-group-head">{{ g.title }}</h3>
+    {% if g.intro %}<p class="tm-group-intro">{{ g.intro }}</p>{% endif %}
+    <div class="tm-grid">
+      {%- for it in g.items %}{{ item(it) }}{% endfor %}
+    </div>
+  </div>
+  {%- endfor %}
+</section>
+
+<section class="wrap section teach-section" id="assignments" aria-labelledby="assignments-head">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Reading, discussion and writing</p>
+      <h2 id="assignments-head">Assignments</h2>
+    </div>
+  </div>
+  <div class="tm-grid">
+    {%- for it in teaching.assignments %}{{ item(it, 3) }}{% endfor %}
+  </div>
+</section>
+
+<section class="wrap section teach-section" id="projects" aria-labelledby="projects-head">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Across a semester</p>
+      <h2 id="projects-head">Semester projects</h2>
+    </div>
+    <p class="section-note">Built for Virtues, Ancient and Modern; the two projects can run separately or together.</p>
+  </div>
+  <div class="tm-grid">
+    {%- for p in teaching.projects %}
+    <article class="tm tm-project">
+      <h3 class="tm-title">{{ p.title }}</h3>
+      <p class="tm-desc">{{ p.desc }}</p>
+      <ul class="tm-files">
+        {%- for f in p.files %}
+        <li id="{{ f.slug }}">{{ downloads(f.slug, f.title) }}</li>
+        {%- endfor %}
+      </ul>
+      {% if p.credit %}<p class="tm-credit">{{ p.credit }}</p>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap section teach-section" id="courses" aria-labelledby="courses-head">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Whole courses</p>
+      <h2 id="courses-head">Courses</h2>
+    </div>
+  </div>
+  <div class="tm-grid">
+    {%- for it in teaching.courses %}{{ item(it, 3) }}{% endfor %}
+    <article class="tm">
+      <h3 class="tm-title">{{ teaching.aal }}</h3>
+      <p class="tm-desc">An introduction to ancient ethics as a set of practices for living, from Socrates and Plato through Aristotle to the Epicureans and Stoics. Items above marked “From <i>{{ teaching.aal }}</i>” come from this course.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section teach-section" id="elsewhere" aria-labelledby="elsewhere-head">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Elsewhere</p>
+      <h2 id="elsewhere-head">Other collections and versions</h2>
+    </div>
+    <p class="section-note">Courses and projects that post their own exercises, including other versions of several items here.</p>
+  </div>
+  <div class="tm-grid">
+    {%- for c in teaching.collections %}
+    <article class="tm">
+      <h3 class="tm-title"><a href="{{ c.url }}">{{ c.title }}</a></h3>
+      <p class="tm-desc">{{ c.desc }}</p>
+      {% if c.links %}<ul class="tm-other">{% for l in c.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>

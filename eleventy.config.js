@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
@@ -24,6 +24,29 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addWatchTarget("data/");
+
+  // Teaching files: files/teaching/ holds Word and PDF files, either as they are or as
+  // base64 text copies (name.docx.b64, optionally split into name.docx.b64.001, .002, ...),
+  // which are decoded here. Both end up at /teaching/files/.
+  eleventyConfig.addWatchTarget("files/");
+  eleventyConfig.on("eleventy.after", async ({ dir }) => {
+    const src = "files/teaching";
+    const dest = path.join(dir.output, "teaching/files");
+    let names = [];
+    try { names = (await readdir(src)).sort(); } catch { return; }
+    await mkdir(dest, { recursive: true });
+    const parts = new Map();
+    for (const n of names) {
+      const m = n.match(/^(.+)\.b64(?:\.\d+)?$/);
+      if (m) { if (!parts.has(m[1])) parts.set(m[1], []); parts.get(m[1]).push(n); }
+      else if (!n.startsWith(".") && n !== "README.md") await copyFile(path.join(src, n), path.join(dest, n));
+    }
+    for (const [name, files] of parts) {
+      let text = "";
+      for (const f of files) text += await readFile(path.join(src, f), "utf8");
+      await writeFile(path.join(dest, name), Buffer.from(text.replace(/\s+/g, ""), "base64"));
+    }
+  });
 
   eleventyConfig.on("eleventy.after", async ({ dir }) => {
     const out = path.join(dir.output, "assets/fonts");

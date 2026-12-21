@@ -18,6 +18,7 @@ export default {
     { label: "Calendar", url: "/calendar/" },
     { label: "Calls for papers", url: "/calls-for-papers/" },
     { label: "Journal guide", url: "/journals/" },
+    { label: "Teaching", url: "/teaching/" },
     { label: "Archive", url: "/archive/", match: "/20" },
     { label: "About", url: "/about/" },
   ],

@@ -57,3 +57,28 @@ permalink: /
     <p><a class="strong" href="/journals/">Full guide: {{ journals.count }} journals, with policies and review times</a> · Heard back from a journal? <a href="{{ site.links.apaSurveyForm }}">Report it to the APA Journal Surveys</a></p>
   </div>
 </section>
+
+<section class="wrap section" aria-labelledby="teaching-head">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Teaching</p>
+      <h2 id="teaching-head">Teaching philosophy as a way of life</h2>
+    </div>
+    <p class="section-note">{{ teaching.count }} exercises, assignments and project documents, as Word files and PDFs, free to adapt under CC BY-NC 4.0.</p>
+  </div>
+  <div class="tm-grid">
+    {%- for slug in ["aristotle-1-mapping-values-virtues-happiness", "epicurean-friendship-and-death", "seneca-stoic-time-use"] %}
+    {%- for g in teaching.exercises %}{% for it in g.items %}{% if it.slug == slug %}
+    <article class="tm">
+      <p class="kicker">{{ g.title }}</p>
+      <h3 class="tm-title"><a href="/teaching/#{{ it.slug }}">{{ it.title | replace("1. ", "") }}</a></h3>
+      <p class="tm-desc">{{ it.desc | safe }}</p>
+    </article>
+    {%- endif %}{% endfor %}{% endfor %}
+    {%- endfor %}
+  </div>
+  <div class="under-table">
+    <p class="muted">Also assignments on Augustine, Aquinas and Dante, two semester-long virtue projects, a full syllabus, and links to Stoic Week and Wesleyan’s Living a Good Life.</p>
+    <p><a class="strong" href="/teaching/">All teaching materials</a></p>
+  </div>
+</section>
