@@ -1,37 +1,7 @@
 {
   "source": "google-calendar",
-  "from": "2026-12-21",
+  "from": "2026-12-22",
   "events": [
-    {
-      "id": "t0ma803thi747j1oaegdo5qrlc@google.com",
-      "kind": "cfp",
-      "title": "20th London Ancient Science Conference (UCL)",
-      "allDay": true,
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "startDay": "2026-12-21",
-      "endDay": "2026-12-21",
-      "location": "Dept of Greek and Latin, UCL, Gordon House, London WC1H 0PP (conference Apr 7–9, 2027)",
-      "description": "Call for abstracts — 20th London Ancient Science Conference, Department of Greek and Latin (UCL), Gordon House, London WC1H 0PP, Wed 7 – Fri 9 April 2027. Papers on any aspect of ancient science — philosophical, historical, technological or social — in any culture. Abstracts (max. 200 words) to Prof. Andrew Gregory (andrew.gregory@ucl.ac.uk) by 21 December 2026 (no time stated). Decisions early January. No fee (per UCL conference page).\nConference page (still shows 2026 edition as of 23 Nov 2026): https://www.ucl.ac.uk/mathematical-physical-sciences/london-ancient-science-conference",
-      "links": [
-        "https://www.ucl.ac.uk/mathematical-physical-sciences/london-ancient-science-conference"
-      ]
-    },
-    {
-      "id": "qroipguh9t1u28t23sp1p5f7as@google.com",
-      "kind": "event",
-      "title": "Mateo Duque, \"The Return of the Repressed: Family Drama of Republic 8 and 9\" (Zoom)",
-      "allDay": false,
-      "start": "2026-12-21T18:00:00.000Z",
-      "end": "2026-12-21T20:00:00.000Z",
-      "startDay": "2026-12-21",
-      "endDay": "2026-12-21",
-      "location": "Online (Zoom): https://binghamton.zoom.us/j/94858541885",
-      "description": "Work-in-progress Zoom talk by Mateo Duque (Binghamton University), \"The Return of the Repressed: Family Drama of Republic 8 and 9.\" Monday, December 21, 2026, 1:00pm EST (1-hour talk + 1-hour Q&amp;A). Open to all; speaker welcomes sharing.<br>\nZoom: https://binghamton.zoom.us/j/94858541885<br>\nAbstract: argues that the private family neutralized in Republic 5 returns in Books 8–9 as a \"return of the repressed,\" focusing on the timocratic man's household (548d–550c), and that Plato points toward the family's reform rather than its abolition.<br>",
-      "links": [
-        "https://binghamton.zoom.us/j/94858541885"
-      ]
-    },
     {
       "id": "futc8ac39tq4qq6bicnv2ne23o@google.com",
       "kind": "cfp",
@@ -1119,19 +1089,6 @@
       "links": []
     },
     {
-      "id": "sutjgt1cp33ds1eu93c00uji9o@google.com",
-      "kind": "cfp",
-      "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
-      "allDay": true,
-      "start": "2027-04-05",
-      "end": "2027-04-05",
-      "startDay": "2027-04-05",
-      "endDay": "2027-04-05",
-      "location": "Munich Center for Mathematical Philosophy, LMU Munich (conference Apr 5–7, 2027)",
-      "description": "Conference CFP; PhilEvents lists submission deadline April 5, 2027 (same as conference start — deadline date may be a listing error, verify on PhilEvents).",
-      "links": []
-    },
-    {
       "id": "hi96h6afo54gd94f1kqgc5rdgs@google.com",
       "kind": "event",
       "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
@@ -1142,6 +1099,19 @@
       "endDay": "2027-04-07",
       "location": "Munich Center for Mathematical Philosophy, LMU Munich",
       "description": "Conference, April 5–7, 2027.",
+      "links": []
+    },
+    {
+      "id": "sutjgt1cp33ds1eu93c00uji9o@google.com",
+      "kind": "cfp",
+      "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
+      "allDay": true,
+      "start": "2027-04-05",
+      "end": "2027-04-05",
+      "startDay": "2027-04-05",
+      "endDay": "2027-04-05",
+      "location": "Munich Center for Mathematical Philosophy, LMU Munich (conference Apr 5–7, 2027)",
+      "description": "Conference CFP; PhilEvents lists submission deadline April 5, 2027 (same as conference start — deadline date may be a listing error, verify on PhilEvents).",
       "links": []
     },
     {
