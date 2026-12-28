@@ -1,6 +1,6 @@
 {
   "source": "google-calendar",
-  "from": "2026-12-26",
+  "from": "2026-12-27",
   "events": [
     {
       "id": "futc8ac39tq4qq6bicnv2ne23o@google.com",
@@ -162,6 +162,19 @@
       "links": []
     },
     {
+      "id": "jpqh6kiv9sopsc1oj1dpm7lon0@google.com",
+      "kind": "event",
+      "title": "Séminaire Tupos — Emma Ponce, the wax-tablet soul in the Theaetetus (Grenoble, hybrid)",
+      "allDay": false,
+      "start": "2027-01-07T13:00:00.000Z",
+      "end": "2027-01-07T16:00:00.000Z",
+      "startDay": "2027-01-07",
+      "endDay": "2027-01-07",
+      "location": "Université Grenoble Alpes, MSH Alpes, Salle Jacques Solé, Grenoble, France (hybrid)",
+      "description": "Séminaire \"Tupos : l'empreinte dans l'Antiquité\" (organised by Anthony Bonnemaison, Université Grenoble Alpes, and Pierre Balmond, Université Paris Nanterre).\n7 January 2027, 14:00–17:00 (French time), hybrid: Université Grenoble Alpes, MSH Alpes, Salle Jacques Solé, and online.\nEmma Ponce (LMU Munich): \"L'arrière-plan présocratique et médical de l'âme comme une tablette de cire dans le Théétète\".\nOnline link: write to anthony.bonnemaison@univ-grenoble-alpes.fr",
+      "links": []
+    },
+    {
       "id": "4nall6godnmfdahuvokgng0f3c@google.com",
       "kind": "cfp",
       "title": "Platonism — Historical and Contemporary Perspectives (Edinburgh)",
@@ -203,6 +216,21 @@
       ]
     },
     {
+      "id": "n10m9sfr42at8gf8js56sb7ii8@google.com@2027-01-11",
+      "kind": "event",
+      "title": "Thicket online seminar — Cosmological Ethics in Stoicism (Maria Cristina Mennuti)",
+      "allDay": false,
+      "start": "2027-01-11T16:00:00.000Z",
+      "end": "2027-01-11T17:00:00.000Z",
+      "startDay": "2027-01-11",
+      "endDay": "2027-01-11",
+      "location": "Online",
+      "description": "\"How to Live in Harmony with the World: Cosmological Ethics in Stoicism\" — live online philosophy seminar (Thicket), taught by Maria Cristina Mennuti.\nMondays, Jan 11 – Feb 8, 2027 (5 lessons), 4:00–5:00pm UTC. Small-seminar format (up to 17 students); weekly live video sessions with recordings. Open enrollment; no price stated on PhilEvents (80% of proceeds go to the instructor).\nEnroll: https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism",
+      "links": [
+        "https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism"
+      ]
+    },
+    {
       "id": "l4ktspp7hfs7m67bqu2tu5gae4@google.com",
       "kind": "event",
       "title": "Book launch — Divine and Human Agency in Ancient Greek Thought (Oxford)",
@@ -226,6 +254,19 @@
       "endDay": "2027-01-13",
       "location": "APA Eastern Division Meeting, Hilton Boston Park Plaza, Boston, MA (in person only)",
       "description": "Society for Ancient Greek Philosophy session at the 2027 Eastern Division APA meeting, Boston: Wednesday, January 13, 2027, 7:00pm Eastern, panel G5H, in person only.<br>\nChair: Clay Snell (Boston College). Speakers:<br>\n- Thomas Tuozzo (Kansas), \"Valuing a Friend as Another Self or Because They Are Good: Two Theories in Aristotle\"<br>\n- Christopher Paone (Holy Cross), \"'A Stranger Everywhere': Aristippus of Cyrene and the Politics of Pleasure\"<br>\n- Eugene Garver (Saint John's), \"From motion to the movable: the first step towards building a natural world\"<br>\n- David Reed (independent scholar), \"Body in Aristotle's Physical Science\"<br>\nPapers circulated to dues-paying SAGP members. APA meeting registration required (meeting Jan 13–16, 2027).<br>",
+      "links": []
+    },
+    {
+      "id": "r9ku8qrer23apeedq0vgcgdpf8@google.com",
+      "kind": "event",
+      "title": "Séminaire Tupos — Anne-Laure Therme, Democritus' theory of vision via Theophrastus (online)",
+      "allDay": false,
+      "start": "2027-01-14T08:00:00.000Z",
+      "end": "2027-01-14T11:00:00.000Z",
+      "startDay": "2027-01-14",
+      "endDay": "2027-01-14",
+      "location": "Online",
+      "description": "Séminaire \"Tupos : l'empreinte dans l'Antiquité\" (organised by Anthony Bonnemaison, Université Grenoble Alpes, and Pierre Balmond, Université Paris Nanterre).\n14 January 2027, 9:00–12:00 (French time), online.\nAnne-Laure Therme (UPEC): \"Empreintes et impressions dans l'air (tupos, tupôsis, tupousthai et leurs composés) : la théorie de la vision de Démocrite à partir du témoignage de Théophraste (Sens. 49-53)\".\nOnline link: write to anthony.bonnemaison@univ-grenoble-alpes.fr",
       "links": []
     },
     {
@@ -254,6 +295,22 @@
       "description": "Call for papers — annual international summer conference of the Aquinas and 'the Arabs' International Working Group (AAIWG), theme \"Ibn Sina and His Influences and Other Topics,\" Bochum, May 27–29, 2027. Proposals welcomed from junior and senior scholars. CFP deadline: January 15, 2027. Details/submission: https://richardctaylor.info/2027-aaiwg-international-summer-conference-at-bochum-27-29-may-2027/ .",
       "links": [
         "https://richardctaylor.info/2027-aaiwg-international-summer-conference-at-bochum-27-29-may-2027/"
+      ]
+    },
+    {
+      "id": "vmr9rhhkh76ov2k1knd605omv8@google.com",
+      "kind": "cfp",
+      "title": "Aristotle and Theophrastus on Lesvos (World Congress)",
+      "allDay": true,
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "startDay": "2027-01-15",
+      "endDay": "2027-01-15",
+      "location": "Island of Lesvos, Greece (congress May 26–29, 2027)",
+      "description": "Call for abstracts — World Congress \"Aristotle and Theophrastus on Lesvos,\" Interdisciplinary Centre for Aristotle Studies (DI.K.A.M.), Aristotle University of Thessaloniki, May 26–29, 2027, Island of Lesvos (with the Natural History Museum of the Lesvos Petrified Forest).\nAbstract deadline: January 15, 2027 (extended; the original deadline was Dec 10, 2026). No deadline time stated.\nAbstracts in English, 350–500 words, one per author, indicating the thematic area and up to 5 keywords. Submit through the congress form: https://www.conftool.org/aristotle2027 . Notifications by Feb 5, 2027.\nCFP page: https://websites.auth.gr/aristotletheophrastuslesvos/call-for-papers/ . Contact: dikam@auth.gr\nSources: SAGP forward from Anthony Preus (apreus@binghamton.edu), email from Demetra Sfendoni-Mentzou, 2026-10-11/12; extension announced in SAGP forward of 21 Dec 2026 and shown on the congress CFP page (checked 28 Dec 2026).\nUpdated 2026-12-28: deadline changed from Dec 10, 2026 to Jan 15, 2027 per SAGP forward (Demetra Sfendoni-Mentzou, 21 Dec 2026) and the congress CFP page.",
+      "links": [
+        "https://www.conftool.org/aristotle2027",
+        "https://websites.auth.gr/aristotletheophrastuslesvos/call-for-papers/"
       ]
     },
     {
@@ -329,6 +386,21 @@
       "links": []
     },
     {
+      "id": "n10m9sfr42at8gf8js56sb7ii8@google.com@2027-01-18",
+      "kind": "event",
+      "title": "Thicket online seminar — Cosmological Ethics in Stoicism (Maria Cristina Mennuti)",
+      "allDay": false,
+      "start": "2027-01-18T16:00:00.000Z",
+      "end": "2027-01-18T17:00:00.000Z",
+      "startDay": "2027-01-18",
+      "endDay": "2027-01-18",
+      "location": "Online",
+      "description": "\"How to Live in Harmony with the World: Cosmological Ethics in Stoicism\" — live online philosophy seminar (Thicket), taught by Maria Cristina Mennuti.\nMondays, Jan 11 – Feb 8, 2027 (5 lessons), 4:00–5:00pm UTC. Small-seminar format (up to 17 students); weekly live video sessions with recordings. Open enrollment; no price stated on PhilEvents (80% of proceeds go to the instructor).\nEnroll: https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism",
+      "links": [
+        "https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism"
+      ]
+    },
+    {
       "id": "k0s4eu2ifl7f7lgbs9rv6v6vig@google.com",
       "kind": "event",
       "title": "Leuven Colloquia on Ancient Platonism — Gheorghe Paşcalău (title TBD)",
@@ -355,6 +427,21 @@
       "location": "University of St Andrews, Scotland",
       "description": "Call for abstracts — Northern Association for Ancient Philosophy (NAAP) 2027. The meeting includes two twenty-minute presentations by current postgraduate students working in Greek and Roman philosophy.<br>\n<b>Deadline:</b> Wednesday, January 20, 2027 (no time stated).<br>\n<b>Submit:</b> abstract of up to 300 words to Jason Carter (jwc29@st-andrews.ac.uk), Margaret Hampson (mrh8@st-andrews.ac.uk) and Alex Long (agl10@st-andrews.ac.uk).<br>\n<b>Eligibility:</b> current postgraduate students only.<br>\nMeeting: St Andrews, afternoon of Thu April 15 and morning of Fri April 16, 2027. Confirmed speakers: Margaret Hampson, Fiona Leigh, Jeremy Reid, James Warren.<br>",
       "links": []
+    },
+    {
+      "id": "4asvlubt0cij4vmar8knuei97g@google.com",
+      "kind": "cfp",
+      "title": "Love in Ancient Greek, Roman, and Jewish Religious-Philosophical Discourses (FoSPRA, Bonn)",
+      "allDay": true,
+      "start": "2027-01-22",
+      "end": "2027-01-22",
+      "startDay": "2027-01-22",
+      "endDay": "2027-01-22",
+      "location": "Universität Bonn, Germany (conference 16–17 Sep 2027)",
+      "description": "Call for papers — \"Love in Ancient Greek, Roman, and Jewish Religious-Philosophical Discourses\" (eros, philia, agape; roughly 1st–9th centuries CE), conference of the International Forum for the Study of Philosophy and Religion in Antiquity (FoSPRA), University of Bonn, 16–17 September 2027. Organisers: Athanasios Despotis, Christoph Horn, Hermut Löhr. Culmination of a DFG project on the Gospel of John and ancient Greek philosophy.\nDeadline: January 22, 2027 (no time stated). Send one PDF with (a) title and abstract (max. 300 words), (b) the FoSPRA research field(s) addressed, (c) short CV/bio (max. 150 words) with affiliation and place of departure. 20-minute papers. The call invites proposals from junior and early-career scholars in ancient philosophy, classical philology, early Christianity, ancient Judaism and related fields. Travel costs covered for accepted speakers.\nSubmission address is obfuscated on PhilEvents — use the PhilEvents contact or the FoSPRA site: https://www.fospra.uni-bonn.de/",
+      "links": [
+        "https://www.fospra.uni-bonn.de/"
+      ]
     },
     {
       "id": "46a85kg6eb7v15enlvatd2r3qs@google.com",
@@ -384,6 +471,21 @@
       "description": "Call for abstracts — CONVIVIVM SALERNITANVM 2027, \"CON-TEXTS: Exegesis, Compilation, and Paratext in the Production of Knowledge, from Antiquity to the Early Middle Ages, between East and West\" (RAMUS PhD Programme, University of Salerno). Philosophical, philological, literary, historical-cultural, codicological and palaeographical approaches welcome.\nDeadline: 24 January 2027 (no time stated). Notification 22 February 2027. Abstracts in English, Italian or French (length not stated in post). Eligibility: PhD candidates and early-career researchers with PhD awarded ≤2 years before the deadline. Free; peer-reviewed proceedings possible. Speakers must attend in person.\nSubmit to: convivium.salernitanum@gmail.com ; full CFP: https://www.academia.edu/181667289/CfP_Convivium_Salernitanum",
       "links": [
         "https://www.academia.edu/181667289/CfP_Convivium_Salernitanum"
+      ]
+    },
+    {
+      "id": "n10m9sfr42at8gf8js56sb7ii8@google.com@2027-01-25",
+      "kind": "event",
+      "title": "Thicket online seminar — Cosmological Ethics in Stoicism (Maria Cristina Mennuti)",
+      "allDay": false,
+      "start": "2027-01-25T16:00:00.000Z",
+      "end": "2027-01-25T17:00:00.000Z",
+      "startDay": "2027-01-25",
+      "endDay": "2027-01-25",
+      "location": "Online",
+      "description": "\"How to Live in Harmony with the World: Cosmological Ethics in Stoicism\" — live online philosophy seminar (Thicket), taught by Maria Cristina Mennuti.\nMondays, Jan 11 – Feb 8, 2027 (5 lessons), 4:00–5:00pm UTC. Small-seminar format (up to 17 students); weekly live video sessions with recordings. Open enrollment; no price stated on PhilEvents (80% of proceeds go to the instructor).\nEnroll: https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism",
+      "links": [
+        "https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism"
       ]
     },
     {
@@ -627,6 +729,38 @@
       "links": []
     },
     {
+      "id": "n10m9sfr42at8gf8js56sb7ii8@google.com@2027-02-01",
+      "kind": "event",
+      "title": "Thicket online seminar — Cosmological Ethics in Stoicism (Maria Cristina Mennuti)",
+      "allDay": false,
+      "start": "2027-02-01T16:00:00.000Z",
+      "end": "2027-02-01T17:00:00.000Z",
+      "startDay": "2027-02-01",
+      "endDay": "2027-02-01",
+      "location": "Online",
+      "description": "\"How to Live in Harmony with the World: Cosmological Ethics in Stoicism\" — live online philosophy seminar (Thicket), taught by Maria Cristina Mennuti.\nMondays, Jan 11 – Feb 8, 2027 (5 lessons), 4:00–5:00pm UTC. Small-seminar format (up to 17 students); weekly live video sessions with recordings. Open enrollment; no price stated on PhilEvents (80% of proceeds go to the instructor).\nEnroll: https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism",
+      "links": [
+        "https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism"
+      ]
+    },
+    {
+      "id": "f8hnr8g2oqdaoaotd9leuk3u64@google.com",
+      "kind": "event",
+      "title": "Omnipresence in the Middle Ages — Medieval Philosophy Network UK (online)",
+      "allDay": false,
+      "start": "2027-02-03T17:00:00.000Z",
+      "end": "2027-02-03T19:00:00.000Z",
+      "startDay": "2027-02-03",
+      "endDay": "2027-02-03",
+      "location": "Online (Zoom)",
+      "description": "\"Omnipresence in the Middle Ages\" — online event of the Medieval Philosophy Network in the UK.\n3 February 2027, starts 5 pm UK time / 11 am US Central. Speakers and programme not listed.\nOrganisers: Damiano Migliorini (Università di Urbino) and Anna Marmodoro; contact them through PhilEvents for the Zoom link (emails obfuscated there).\nSources: PhilEvents https://philevents.org/event/show/158029 (added 27 Dec 2026); Medieval Philosophy Network events page https://www.medphiluk.com/academic-events (for the start time). Poster/programme (could not be opened): https://www.academia.edu/184991834/OMNIPRESENCE_IN_THE_MIDDLE_AGES",
+      "links": [
+        "https://philevents.org/event/show/158029",
+        "https://www.medphiluk.com/academic-events",
+        "https://www.academia.edu/184991834/OMNIPRESENCE_IN_THE_MIDDLE_AGES"
+      ]
+    },
+    {
       "id": "2jtal7bj0u6a25qrmijlhireoc@google.com",
       "kind": "event",
       "title": "Physiologies médicales et philosophiques webinar — Inna Kupreeva (title tbc)",
@@ -653,6 +787,21 @@
       "location": "Online (Université Montpellier Paul-Valéry)",
       "description": "Séminaire doctoral en Patristique et Philosophie Antique, Université Montpellier Paul-Valéry, 2026–27 theme: \"Aristote, Mani, Augustin et la question de l'agir humain\" (Augustine, De duabus animabus). Lecture cycle (all online), Fridays 16:30–18:00 (Paris time).<br>\nÉlise-Marie Quint (Sorbonne Université, Centre Léon Robin), « Peut-on retourner au jardin d'Éden ? Les mutations du retour à l'origine chez Philon d'Alexandrie et chez saint Augustin ».<br>\nOpen to faculty, doctoral and master's students; register by emailing jerome.lagouanere@umpv.fr (say whether you want the lecture cycle and/or the translation workshop).<br>",
       "links": []
+    },
+    {
+      "id": "n10m9sfr42at8gf8js56sb7ii8@google.com@2027-02-08",
+      "kind": "event",
+      "title": "Thicket online seminar — Cosmological Ethics in Stoicism (Maria Cristina Mennuti)",
+      "allDay": false,
+      "start": "2027-02-08T16:00:00.000Z",
+      "end": "2027-02-08T17:00:00.000Z",
+      "startDay": "2027-02-08",
+      "endDay": "2027-02-08",
+      "location": "Online",
+      "description": "\"How to Live in Harmony with the World: Cosmological Ethics in Stoicism\" — live online philosophy seminar (Thicket), taught by Maria Cristina Mennuti.\nMondays, Jan 11 – Feb 8, 2027 (5 lessons), 4:00–5:00pm UTC. Small-seminar format (up to 17 students); weekly live video sessions with recordings. Open enrollment; no price stated on PhilEvents (80% of proceeds go to the instructor).\nEnroll: https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism",
+      "links": [
+        "https://thicket.com/courses/3367-how-to-live-in-harmony-with-the-world-cosmological-ethics-in-stoicism"
+      ]
     },
     {
       "id": "90mi2obo97ujlv6nfm182352d4@google.com",
@@ -1089,19 +1238,6 @@
       "links": []
     },
     {
-      "id": "sutjgt1cp33ds1eu93c00uji9o@google.com",
-      "kind": "cfp",
-      "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
-      "allDay": true,
-      "start": "2027-04-05",
-      "end": "2027-04-05",
-      "startDay": "2027-04-05",
-      "endDay": "2027-04-05",
-      "location": "Munich Center for Mathematical Philosophy, LMU Munich (conference Apr 5–7, 2027)",
-      "description": "Conference CFP; PhilEvents lists submission deadline April 5, 2027 (same as conference start — deadline date may be a listing error, verify on PhilEvents).",
-      "links": []
-    },
-    {
       "id": "hi96h6afo54gd94f1kqgc5rdgs@google.com",
       "kind": "event",
       "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
@@ -1112,6 +1248,19 @@
       "endDay": "2027-04-07",
       "location": "Munich Center for Mathematical Philosophy, LMU Munich",
       "description": "Conference, April 5–7, 2027.",
+      "links": []
+    },
+    {
+      "id": "sutjgt1cp33ds1eu93c00uji9o@google.com",
+      "kind": "cfp",
+      "title": "The Mathematisation of Nature in the Middle Ages and the Middle Sciences (Munich)",
+      "allDay": true,
+      "start": "2027-04-05",
+      "end": "2027-04-05",
+      "startDay": "2027-04-05",
+      "endDay": "2027-04-05",
+      "location": "Munich Center for Mathematical Philosophy, LMU Munich (conference Apr 5–7, 2027)",
+      "description": "Conference CFP; PhilEvents lists submission deadline April 5, 2027 (same as conference start — deadline date may be a listing error, verify on PhilEvents).",
       "links": []
     },
     {
@@ -1805,6 +1954,23 @@
       "location": "Jagiellonian University, Kraków, Poland",
       "description": "Conference on Stobaios' Anthology, Sept 16–18, 2027. Registration €100; attendees notify lectoremlegere2027@gmail.com by 30 June 2027. Borderline scope (classified ANCIENT).",
       "links": []
+    },
+    {
+      "id": "nt4ul6ffo55v1igr4s7p7v3vjk@google.com",
+      "kind": "event",
+      "title": "Love in Ancient Greek, Roman, and Jewish Religious-Philosophical Discourses (FoSPRA, Bonn)",
+      "allDay": true,
+      "start": "2027-09-16",
+      "end": "2027-09-17",
+      "startDay": "2027-09-16",
+      "endDay": "2027-09-17",
+      "location": "Universität Bonn, Germany",
+      "description": "Conference \"Love in Ancient Greek, Roman, and Jewish Religious-Philosophical Discourses\" (eros, philia, agape; roughly 1st–9th centuries CE), International Forum for the Study of Philosophy and Religion in Antiquity (FoSPRA), University of Bonn, 16–17 September 2027. Organisers: Athanasios Despotis, Christoph Horn, Hermut Löhr. Times and building not stated; format (in person/hybrid) not stated. Registration not required per PhilEvents.\nCFP deadline 22 Jan 2027 (separate CFP entry). Project site: https://www.fospra.uni-bonn.de/\nSources: PhilEvents https://philevents.org/event/show/157957 and https://philevents.org/event/show/157961 (added 22 Dec 2026).",
+      "links": [
+        "https://www.fospra.uni-bonn.de/",
+        "https://philevents.org/event/show/157957",
+        "https://philevents.org/event/show/157961"
+      ]
     },
     {
       "id": "q6k88qpnjvi2tnlso85vq3jlqs@google.com",
